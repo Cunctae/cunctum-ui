@@ -1,4 +1,5 @@
 import type { Preview } from "@storybook/html";
+import '@fontsource-variable/inter';
 import '../src/style.css';
 
 
