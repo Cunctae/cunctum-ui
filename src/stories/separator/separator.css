@@ -2,16 +2,16 @@
 
 .separator {
   border: none;
-  background-color: var(--Primary-300);
+  background-color: var(--Primary-600);
 }
 
-.separator--vertical {
+.separator--horizontal {
   height: 2px;
   width: 100%;
   margin: 20px 0;
 
 }
-.separator--horizontal {
+.separator--vertical {
   height: 100px;
   width: 2px;
   margin: 0 20px;

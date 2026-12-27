@@ -11,7 +11,7 @@ progress::-webkit-progress-bar {
 }
 
 progress::-webkit-progress-value {
-    background-color: var(--Primary-300);
+    background-color: var(--Primary-600);
     border-radius: 8px;
 }
 
@@ -33,7 +33,7 @@ progress[value]::-webkit-progress-bar {
 }
 
 progress[value]::-webkit-progress-value {
-    background-color: var(--Primary-300);
+    background-color: var(--Primary-600);
     border-radius: 8px;
 }
 
@@ -52,13 +52,13 @@ progress:not([value]) {
 progress:not([value])::-webkit-progress-bar {
     background:
         linear-gradient(-45deg, transparent 33%, var(--Black) 33%, var(--Black) 66%, transparent 66%),
-        var(--Primary-300);
+        var(--Primary-600);
     background-size: 2.5em 1.25em;
       animation: animatestripes 5s linear infinite;
 }
 
 progress:not([value])::-webkit-progress-value {
-    background-color: var(--Primary-300);
+    background-color: var(--Primary-600);
     border-radius: 8px;
 }
 

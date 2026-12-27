@@ -1,9 +1,5 @@
 @import '../../style.css';
 
-input {
-  all: unset;
-}
-
 .input {
   border: 2px solid var(--Black);
   border-radius: 12px;
@@ -27,6 +23,8 @@ input {
 }
 
 .input--range {
+  display: inline-block;
+  clip-path: inset(0 round 16px);
   border: none;
   transition: none;
   transform: none;
@@ -77,9 +75,9 @@ input {
   width: 15px;
   background-color: var(--White);
   border-radius: 50%;
-  border: 2px solid var(--Primary-300);
+  border: 2px solid var(--Primary-600);
   /*  slider progress trick  */
-  box-shadow: -407px 0 0 400px var(--Primary-300);
+  box-shadow: -407px 0 0 400px var(--Primary-600);
 }
 
 /* Thumb: Firefox */
@@ -88,21 +86,21 @@ input {
   width: 15px;
   background-color: var(--White);
   border-radius: 50%;
-  border: 1px solid var(--Primary-300);
+  border: 1px solid var(--Primary-600);
   /*  slider progress trick  */
-  box-shadow: -407px 0 0 400px var(--Primary-300);
+  box-shadow: -407px 0 0 400px var(--Primary-600);
 }
 
 .input--range::-moz-range-thumb:hover {
-  background-color: var(--Primary-600);
-  border-color: var(--Primary-600);
+  background-color: var(--Primary-300);
+  border-color: var(--Primary-300);
   cursor: grab;
   transition: all 0.2s ease-in-out;
 }
 
 .input--range::-webkit-slider-thumb:hover {
-  background-color: var(--Primary-600);
-  border-color: var(--Primary-600);
+  background-color: var(--Primary-300);
+  border-color: var(--Primary-300);
   cursor: grab;
   transition: all 0.2s ease-in-out;
 }
@@ -114,7 +112,7 @@ input {
 }
 
 .input--checkbox:checked {
-  background-color: var(--Primary-300);
+  background-color: var(--Primary-600);
 }
 
 /*  Color  */
