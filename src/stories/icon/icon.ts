@@ -1,13 +1,16 @@
-import { coordinatesPaths } from './icon.paths';
+import { coordinatesPaths, type IconName } from './icon.paths';
 import "./icon.css";
 
 export interface IconProps {
-  height: string;
-  width: string;
-  coordinates: string;
+  height?: string;
+  width?: string;
+  /** Icon name from `coordinatesPaths`. Ignored when `coordinates` is given. */
+  name?: IconName;
+  /** Raw SVG path data (15x15 viewBox). */
+  coordinates?: string;
 }
 
-export const createIcon = ({  height = '15', width = '15', coordinates = coordinatesPaths['arrow-left']  }: IconProps) => {
+export const createIcon = ({ height = '15', width = '15', name = 'arrow-left', coordinates = coordinatesPaths[name] }: IconProps) => {
   const xmlns = "http://www.w3.org/2000/svg";
 
   const icon = document.createElementNS(xmlns, "svg");
@@ -31,7 +34,7 @@ export const createIcon = ({  height = '15', width = '15', coordinates = coordin
 
 class CunctumIcon extends HTMLElement {
   static get observedAttributes() {
-    return ['height', 'width', 'coordinates'];
+    return ['height', 'width', 'name', 'coordinates'];
   }
 
   constructor() {
@@ -50,9 +53,10 @@ class CunctumIcon extends HTMLElement {
   render() {
     const height = this.getAttribute('height') || '15';
     const width = this.getAttribute('width') || '15';
-    const coordinates = this.getAttribute('coordinates') || coordinatesPaths['arrow-left'];
+    const name = (this.getAttribute('name') || undefined) as IconName | undefined;
+    const coordinates = this.getAttribute('coordinates') || undefined;
 
-    const icon = createIcon({ height, width, coordinates });
+    const icon = createIcon({ height, width, name, coordinates });
     this.shadowRoot!.innerHTML = '';
     this.shadowRoot!.appendChild(icon);
   }

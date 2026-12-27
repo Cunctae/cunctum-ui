@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/html";
+import { Meta, StoryObj } from "@storybook/html-vite";
 import { IconProps, createIcon } from "./icon";
 import { coordinatesPaths } from "./icon.paths";
 
@@ -12,16 +12,8 @@ const meta: Meta<IconProps> = {
     },
   ],
   argTypes: {
-    coordinates: {
-      control: { type: 'select' },
-      options: Object.keys(coordinatesPaths),
-      mapping: {
-        hamburger:coordinatesPaths['hamburger'],
-        ['arrow-left']:coordinatesPaths['arrow-left'],
-        x:coordinatesPaths['x'],
-        search:coordinatesPaths['search']
-      },
-    },
+    name: { control: { type: 'select' }, options: Object.keys(coordinatesPaths) },
+    coordinates: { control: false },
   }
 };
 export default meta;
@@ -41,5 +33,5 @@ export const Default: Story = {
 Default.args = {
   height: '15',
   width: '15',
-  coordinates: coordinatesPaths['hamburger']
+  name: 'hamburger'
 };
