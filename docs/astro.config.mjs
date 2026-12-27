@@ -26,7 +26,7 @@ export default defineConfig({
         {
           label: "Links",
           items: [
-            { label: "Storybook", link: "https://storybook.ui.cunctae.com", attrs: { target: "_blank" } },
+            { label: "Storybook", link: "https://ui-storybook.cunctae.com", attrs: { target: "_blank" } },
             { label: "Source code", link: repo, attrs: { target: "_blank" } },
           ],
         },

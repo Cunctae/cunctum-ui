@@ -23,5 +23,5 @@ jobs:
       - run: npm --prefix docs ci
       # ui.cunctae.com
       - run: npm run deploy:docs
-      # storybook.ui.cunctae.com
+      # ui-storybook.cunctae.com
       - run: npm run deploy:storybook
