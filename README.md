@@ -31,7 +31,7 @@ import { createButton } from "@cunctae/cunctum-ui";
 ```
 
 ## Documentation
-Docs: https://ui.cunctae.com (Astro + Starlight). Storybook: https://ui-storybook.cunctae.com. Both are Cloudflare Workers (static assets).
+Docs: https://ui.cunctae.com (Astro + Starlight). Storybook: https://storybook.cunctae.com. Both are Cloudflare Workers (static assets).
 
 ```sh
 npm run dev          # docs site (cd docs && npm install first)

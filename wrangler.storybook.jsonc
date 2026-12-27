@@ -3,5 +3,5 @@
   "name": "cunctum-ui-storybook",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./storybook-static" },
-  "routes": [{ "pattern": "ui-storybook.cunctae.com", "custom_domain": true }]
+  "routes": [{ "pattern": "storybook.cunctae.com", "custom_domain": true }]
 }
