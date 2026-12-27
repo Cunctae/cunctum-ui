@@ -1,0 +1,29 @@
+@import '../../style.css';
+
+.accordion {
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+  background: var(--White);
+  color: var(--Black);
+  overflow: hidden;
+}
+
+.accordion__item + .accordion__item { border-top: 2px solid var(--Black); }
+
+.accordion__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  font-size: var(--Body-16);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: 0.2s;
+}
+.accordion__title::-webkit-details-marker { display: none; }
+.accordion__title::after { content: "+"; font-size: var(--Body-18); }
+.accordion__title:hover { background: var(--Primary-50); }
+.accordion__item[open] > .accordion__title::after { content: "\2212"; }
+
+.accordion__content { padding: 0 20px 16px; font-size: var(--Body-14); }

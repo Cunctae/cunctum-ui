@@ -1,0 +1,14 @@
+@import '../../style.css';
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+  background: var(--White);
+}
+
+.table { width: 100%; border-collapse: collapse; color: var(--Black); font-size: var(--Body-14); }
+.table th, .table td { padding: 10px 16px; text-align: left; }
+.table thead th { border-bottom: 2px solid var(--Black); background: var(--Neutral-50); font-weight: 700; }
+.table tbody tr + tr td { border-top: 1px solid var(--Neutral-300); }
+.table tbody tr:hover { background: var(--Primary-50); }

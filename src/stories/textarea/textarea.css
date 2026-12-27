@@ -1,0 +1,19 @@
+@import '../../style.css';
+
+.textarea {
+  box-sizing: border-box;
+  width: 20rem;
+  max-width: 100%;
+  padding: 12px;
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+  background: var(--White);
+  color: var(--Black);
+  font: inherit;
+  font-size: var(--Body-14);
+  resize: vertical;
+  transition: 0.2s;
+}
+.textarea:hover { box-shadow: -4px 4px 0 var(--Black); transform: translate(4px); }
+.textarea:focus-visible { outline: 2px solid var(--Primary-600); outline-offset: 2px; }
+.textarea:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }

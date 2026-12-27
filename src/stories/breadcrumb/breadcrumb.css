@@ -1,0 +1,23 @@
+@import '../../style.css';
+
+.breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--Body-14);
+  color: var(--Neutral-600);
+}
+
+.breadcrumb__item + .breadcrumb__item::before {
+  content: "/";
+  margin-right: 8px;
+  color: var(--Neutral-300);
+}
+
+.breadcrumb__item a { color: var(--Black); text-decoration: none; }
+.breadcrumb__item a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.breadcrumb__item [aria-current="page"] { color: var(--Primary-600); font-weight: 700; }

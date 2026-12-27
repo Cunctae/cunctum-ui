@@ -1,0 +1,31 @@
+@import '../../style.css';
+
+.select { position: relative; display: inline-block; }
+.select::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--Black);
+  border-bottom: 2px solid var(--Black);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.select__control {
+  appearance: none;
+  padding: 8px 36px 8px 12px;
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+  background: var(--White);
+  color: var(--Black);
+  font: inherit;
+  font-size: var(--Body-14);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.select__control:hover { box-shadow: -4px 4px 0 var(--Black); transform: translate(4px); }
+.select__control:focus-visible { outline: 2px solid var(--Primary-600); outline-offset: 2px; }
+.select__control:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; transform: none; }

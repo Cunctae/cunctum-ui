@@ -1,0 +1,20 @@
+@import '../../style.css';
+
+.alert {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+  color: var(--Black);
+  font-size: var(--Body-14);
+}
+
+.alert__title { font-size: var(--Body-16); font-weight: 700; }
+.alert__description { margin: 0; }
+
+.alert--info    { background: var(--Info-50);    box-shadow: -4px 4px 0 var(--Info-600); }
+.alert--success { background: var(--Success-50); box-shadow: -4px 4px 0 var(--Success-600); }
+.alert--warning { background: var(--Warning-50); box-shadow: -4px 4px 0 var(--Warning-600); }
+.alert--error   { background: var(--Error-50);   box-shadow: -4px 4px 0 var(--Error-600); }

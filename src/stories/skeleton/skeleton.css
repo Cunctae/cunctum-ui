@@ -1,0 +1,15 @@
+@import '../../style.css';
+
+.skeleton {
+  background: linear-gradient(90deg, var(--Neutral-300) 25%, var(--Neutral-50) 50%, var(--Neutral-300) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+.skeleton--text   { width: 12rem; height: 1em; border-radius: 6px; }
+.skeleton--rect   { width: 12rem; height: 5rem; border-radius: 12px; }
+.skeleton--circle { width: 48px; height: 48px; border-radius: 50%; }
+
+@keyframes skeleton-shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

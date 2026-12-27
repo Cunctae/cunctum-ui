@@ -1,0 +1,35 @@
+@import '../../style.css';
+
+.tabs { color: var(--Black); }
+
+.tabs__list {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--Black);
+}
+
+.tabs__tab {
+  padding: 10px 16px;
+  margin-bottom: -2px;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--Neutral-600);
+  font: inherit;
+  font-size: var(--Body-14);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.tabs__tab:hover { color: var(--Black); background: var(--Primary-50); }
+.tabs__tab[aria-selected="true"] { color: var(--Black); font-weight: 700; border-bottom-color: var(--Primary-600); }
+.tabs__tab:focus-visible { outline: 2px solid var(--Primary-600); outline-offset: -2px; }
+
+.tabs__panel { padding: 16px 4px; font-size: var(--Body-14); }
+
+/* Stack all panels in one grid cell so the tallest sets the height: no layout shift when switching. */
+.tabs { display: grid; }
+.tabs__list { grid-row: 1; }
+.tabs__panel { grid-row: 2; grid-column: 1; }
+.tabs__panel[hidden] { display: block; visibility: hidden; }
+.tabs { grid-template-columns: minmax(0, 1fr); }
+.tabs__panel { min-width: 0; overflow-wrap: anywhere; }

@@ -1,0 +1,16 @@
+@import '../../style.css';
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 24px;
+  border: 2px dashed var(--Black);
+  border-radius: 12px;
+  color: var(--Black);
+  text-align: center;
+}
+.empty__icon { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid var(--Black); border-radius: 12px; background: var(--Primary-50); }
+.empty__title { font-size: var(--Body-16); }
+.empty__description { margin: 0; max-width: 20rem; font-size: var(--Body-14); color: var(--Neutral-600); }

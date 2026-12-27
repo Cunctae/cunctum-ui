@@ -1,0 +1,24 @@
+@import '../../style.css';
+
+.button-group {
+  display: inline-flex;
+  border: 2px solid var(--Black);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--White);
+}
+
+.button-group__item {
+  padding: 8px 16px;
+  border: 0;
+  background: none;
+  color: var(--Black);
+  font: inherit;
+  font-size: var(--Body-14);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.button-group__item + .button-group__item { border-left: 2px solid var(--Black); }
+.button-group__item:hover { background: var(--Primary-50); }
+.button-group__item[aria-pressed="true"] { background: var(--Primary-600); color: var(--White); }
+.button-group__item:focus-visible { outline: 2px solid var(--Primary-600); outline-offset: -4px; }

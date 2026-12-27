@@ -1,0 +1,30 @@
+@import '../../style.css';
+
+.tooltip { position: relative; display: inline-block; }
+
+.tooltip__trigger {
+  border-bottom: 2px dotted var(--Black);
+  color: var(--Black);
+  font-size: var(--Body-14);
+  cursor: help;
+}
+.tooltip__trigger:focus-visible { outline: 2px solid var(--Primary-600); outline-offset: 2px; }
+
+.tooltip__tip {
+  position: absolute;
+  left: 50%;
+  z-index: 10;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--Black);
+  color: var(--White);
+  font-size: var(--Body-12);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: 0.15s;
+}
+.tooltip--top .tooltip__tip { bottom: calc(100% + 8px); }
+.tooltip--bottom .tooltip__tip { top: calc(100% + 8px); }
+.tooltip:hover .tooltip__tip, .tooltip:focus-within .tooltip__tip { opacity: 1; }
