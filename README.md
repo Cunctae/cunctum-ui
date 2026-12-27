@@ -22,10 +22,22 @@ CunctumUI is a modern component library built with TypeScript and Vite, followin
 - **CSS Features**: Container Queries
 
 ## Getting Started
-[Coming soon]
+```sh
+npm install @cunctae/cunctum-ui   # from npm
+```
+```ts
+import "@cunctae/cunctum-ui/style.css";
+import { createButton } from "@cunctae/cunctum-ui";
+```
 
 ## Documentation
-[Coming soon]
+Docs: https://ui.cunctae.com (Astro + Starlight). Storybook: https://storybook.ui.cunctae.com. Both are Cloudflare Workers (static assets).
+
+```sh
+npm run dev          # docs site (cd docs && npm install first)
+npm run storybook    # component playground
+npm run deploy       # build and deploy both Workers (wrangler)
+```
 
 ## Contributing
 [Coming soon]

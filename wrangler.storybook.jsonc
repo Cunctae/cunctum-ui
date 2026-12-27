@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cunctum-ui-storybook",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./storybook-static" },
+  "routes": [{ "pattern": "storybook.ui.cunctae.com", "custom_domain": true }]
+}
