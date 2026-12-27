@@ -1,0 +1,23 @@
+---
+title: Avatar
+description: A circular image or emoji.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A circular image or emoji.
+
+<Demo fn="createAvatar" variants={[{"size": "small"}, {"size": "medium"}, {"size": "large", "icon": "star"}, {"size": "large", "iconType": "emoji"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"small" | "medium" | "large"` | `"large"` | Avatar size. |
+| `iconType` | `"icon" \| "emoji"` | `"icon"` | Content shown inside. (`"image"` still works as an alias of `"icon"`.) |
+| `icon` | `IconName` | `"person"` | Icon from the [icon set](/resources/icons/), used when `iconType` is `"icon"`. |
+
+## Source
+
+[`src/stories/avatar`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/avatar) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-avatar--docs)
+

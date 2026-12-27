@@ -1,0 +1,24 @@
+---
+title: Card
+description: Groups an avatar, a title and a description.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Groups an avatar, a title and a description.
+
+<Demo stack fn="createCard" variants={[{"size": "small", "title": "Cunctae", "description": "Everything, together."}, {"size": "medium", "title": "Medium card", "description": "A larger card."}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"small" | "medium"` | `"small"` | Card width. |
+| `title` | `string` |  | Heading text. |
+| `description` | `string` |  | Body text. |
+| `avatarProps` | `AvatarProps` | emoji, medium | Forwarded to `createAvatar`. |
+
+## Source
+
+[`src/stories/card`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/card) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-card--docs)
+

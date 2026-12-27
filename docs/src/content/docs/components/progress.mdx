@@ -1,0 +1,23 @@
+---
+title: Progress
+description: Shows completion of a task.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Shows completion of a task.
+
+<Demo fn="createProgress" variants={[{"value": 30, "max": 100}, {"value": 75, "max": 100}, {"value": 0, "max": 100, "indeterminate": true}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `number` |  | Current value. |
+| `max` | `number` |  | Maximum value. |
+| `indeterminate` | `boolean` | `false` | Show a looping animation. |
+
+## Source
+
+[`src/stories/progress`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/progress) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-progress--docs)
+

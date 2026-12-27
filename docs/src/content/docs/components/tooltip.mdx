@@ -1,0 +1,22 @@
+---
+title: Tooltip
+description: "A short hint shown on hover or keyboard focus."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A short hint shown on hover or keyboard focus.
+
+<Demo fn="createTooltip" variants={[{"label":"Hover me","content":"Shown above"},{"label":"Or me","content":"Shown below","position":"bottom"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | | Text of the element that reveals the tooltip. |
+| `content` | `string` | | Tooltip text. |
+| `position` | `"top" \| "bottom"` | `"top"` | Where the tooltip appears. |
+
+## Source
+
+[`src/stories/tooltip`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/tooltip) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-tooltip--docs)

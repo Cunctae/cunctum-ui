@@ -1,0 +1,80 @@
+---
+title: Installation
+description: Install Cunctum UI from npm and load its stylesheet.
+---
+
+import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+
+<Steps>
+
+1. **Install the package** from [npm](https://www.npmjs.com/package/@cunctae/cunctum-ui)
+
+   <Tabs syncKey="pm">
+     <TabItem label="npm">
+
+     ```sh
+     npm install @cunctae/cunctum-ui
+     ```
+
+     </TabItem>
+     <TabItem label="pnpm">
+
+     ```sh
+     pnpm add @cunctae/cunctum-ui
+     ```
+
+     </TabItem>
+     <TabItem label="yarn">
+
+     ```sh
+     yarn add @cunctae/cunctum-ui
+     ```
+
+     </TabItem>
+   </Tabs>
+
+2. **Import the stylesheet once**
+
+   ```ts title="main.ts"
+   import "@cunctae/cunctum-ui/style.css";
+   ```
+
+3. **Use a component**
+
+   ```ts title="main.ts"
+   import { createButton, createCard } from "@cunctae/cunctum-ui";
+
+   const app = document.getElementById("app")!;
+   app.append(
+     createCard({ size: "medium", title: "Hello", description: "Built with Cunctum UI" }),
+     createButton({ label: "Go", style: "filled", size: "medium", onClick: () => alert("Hi") }),
+   );
+   ```
+
+</Steps>
+
+## Fonts
+
+Components use **Inter** and fall back to `system-ui`. Load it however you like, for example `npm i @fontsource-variable/inter` and `import "@fontsource-variable/inter"`, or override `font-family` as shown in [Customization](/getting-started/customization/).
+
+## Custom element
+
+The icon is also available as a web component. Import it once for its side effect:
+
+```ts
+import "@cunctae/cunctum-ui/src/stories/icon/icon";
+```
+```html
+<cunctum-icon name="search" width="20" height="20"></cunctum-icon>
+```
+
+## Develop locally
+
+```sh
+git clone https://github.com/Cunctae/cunctum-ui.git && cd cunctum-ui
+npm install
+npm run storybook   # component playground on :6006
+npm run dev         # this documentation site
+npm run build       # library into dist/
+```
+

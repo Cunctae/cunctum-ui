@@ -1,0 +1,22 @@
+---
+title: Dialog
+description: "A modal built on native `<dialog>`: focus trap, Escape and backdrop included."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A modal built on native `<dialog>`: focus trap, Escape and backdrop included.
+
+<Demo fn="createDialog" variants={[{"title":"Are you sure?","description":"This action cannot be undone.","triggerLabel":"Open dialog"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | | Dialog heading. |
+| `description` | `string` | | Body text. |
+| `triggerLabel` | `string` | `"Open dialog"` | Text of the button that opens it. |
+
+## Source
+
+[`src/stories/dialog`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/dialog) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/molecules-dialog--docs)

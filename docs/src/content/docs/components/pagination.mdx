@@ -1,0 +1,22 @@
+---
+title: Pagination
+description: "Page navigation with previous, next and a collapsing range."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Page navigation with previous, next and a collapsing range.
+
+<Demo fn="createPagination" variants={[{"pages":10,"current":3},{"pages":5}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pages` | `number` | | Total number of pages. |
+| `current` | `number` | `1` | Initially selected page. |
+| `onChange` | `(page: number) => void` | | Called with the new page. |
+
+## Source
+
+[`src/stories/pagination`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/pagination) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/molecules-pagination--docs)

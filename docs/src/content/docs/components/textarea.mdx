@@ -1,0 +1,23 @@
+---
+title: Textarea
+description: "A multi-line text field."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A multi-line text field.
+
+<Demo fn="createTextarea" variants={[{"placeholder":"Write a message…"},{"placeholder":"Disabled","disabled":true}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | `""` | Placeholder, also used as the accessible label. |
+| `rows` | `number` | `4` | Visible rows. |
+| `value` | `string` | `""` | Initial value. |
+| `disabled` | `boolean` | `false` | Disable the field. |
+
+## Source
+
+[`src/stories/textarea`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/textarea) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-textarea--docs)

@@ -1,0 +1,16 @@
+---
+import pkg from "../../../package.json";
+import logo from "../assets/mark.svg";
+---
+
+<a href={import.meta.env.BASE_URL} class="site-title">
+  <img src={logo.src} alt="" width="28" height="28" />
+  <span>Cunctum UI</span>
+  <small>v{pkg.version}</small>
+</a>
+
+<style>
+  img { border-radius: 6px; }
+  .site-title { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--sl-color-white); font-weight: 700; font-size: var(--sl-text-lg); }
+  small { color: var(--sl-color-gray-3); font-weight: 400; margin-inline-start: auto; font-size: var(--sl-text-sm); }
+</style>

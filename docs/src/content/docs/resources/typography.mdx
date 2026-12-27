@@ -1,0 +1,21 @@
+---
+title: Typography
+description: Fonts and type scale.
+---
+
+
+import Demo from "../../../components/Demo.astro";
+
+The typeface is **Inter** (variable), falling back to the system UI font.
+
+| Token | Size |
+| --- | --- |
+| `--H1` | 40px |
+| `--H2` | 32px |
+| `--Body-18` | 18px |
+| `--Body-16` | 16px |
+| `--Body-14` | 14px |
+| `--Body-12` | 12px |
+
+<Demo fn="createLabel" variants={[{ type: "h1" }, { type: "h2" }, { type: "p18" }, { type: "p16" }, { type: "p14" }, { type: "p12" }]} />
+

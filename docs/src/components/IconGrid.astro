@@ -1,0 +1,39 @@
+---
+import { coordinatesPaths } from "../../../src/stories/icon/icon.paths";
+const icons = Object.entries(coordinatesPaths);
+---
+
+<input type="search" id="icon-filter" placeholder={`Filter ${icons.length} icons…`} aria-label="Filter icons" />
+<div class="icon-grid not-content">
+  {icons.map(([name, d]) => (
+    <button type="button" data-name={name} title={`Copy "${name}"`}>
+      <svg viewBox="0 0 15 15" width="24" height="24" fill="currentColor"><path d={d} fill-rule="evenodd" clip-rule="evenodd" /></svg>
+      <span>{name}</span>
+    </button>
+  ))}
+</div>
+
+<style>
+  input { width: 100%; padding: 0.6rem 0.8rem; margin-block: 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: var(--sl-color-bg); color: var(--sl-color-text); font: inherit; }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: 0.5rem; }
+  button { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; padding: 1rem 0.25rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; background: transparent; color: var(--sl-color-text); cursor: pointer; }
+  button:hover { background: var(--sl-color-accent-low); }
+  span { font-size: var(--sl-text-xs); word-break: break-all; text-align: center; }
+  [hidden] { display: none; }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".icon-grid button")];
+  document.getElementById("icon-filter")?.addEventListener("input", (e) => {
+    const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+    buttons.forEach((b) => (b.hidden = !b.dataset.name!.includes(q)));
+  });
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      navigator.clipboard.writeText(b.dataset.name!);
+      const s = b.querySelector("span")!, old = s.textContent;
+      s.textContent = "Copied!";
+      setTimeout(() => (s.textContent = old), 900);
+    }),
+  );
+</script>

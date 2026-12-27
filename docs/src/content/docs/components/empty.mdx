@@ -1,0 +1,22 @@
+---
+title: Empty
+description: "A placeholder for screens without content."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A placeholder for screens without content.
+
+<Demo stack fn="createEmpty" variants={[{"title":"No results","description":"Try adjusting your search."},{"title":"Inbox zero","description":"Nothing new.","icon":"check-circled"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | | Heading. |
+| `description` | `string` | | Optional supporting text. |
+| `icon` | `IconName` | `"archive"` | Icon from the [icon set](/resources/icons/). |
+
+## Source
+
+[`src/stories/empty`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/empty) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-empty--docs)

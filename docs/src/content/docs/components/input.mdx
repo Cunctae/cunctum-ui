@@ -1,0 +1,25 @@
+---
+title: Input
+description: A native `<input>` with consistent styling.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A native `<input>` with consistent styling.
+
+<Demo fn="createInput" variants={[{"type": "text", "placeholder": "Type here"}, {"type": "checkbox", "checked": true}, {"type": "color"}, {"type": "range", "min": "0", "max": "100", "step": "1", "value": "40"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `InputType` | `"text"` | Any HTML input type. |
+| `placeholder` | `string` |  | Placeholder text. |
+| `checked` | `boolean` | `true` | Checkbox only. |
+| `color` | `string` | `#ba68c8` | Colour input only. |
+| `min / max / step / value` | `string` |  | Range input only. |
+
+## Source
+
+[`src/stories/input`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/input) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-input--docs)
+

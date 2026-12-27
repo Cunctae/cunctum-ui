@@ -1,0 +1,21 @@
+---
+title: Badge
+description: "A small status or label."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A small status or label.
+
+<Demo fn="createBadge" variants={[{"label":"Neutral"},{"label":"Primary","variant":"primary"},{"label":"Info","variant":"info"},{"label":"Success","variant":"success"},{"label":"Warning","variant":"warning"},{"label":"Error","variant":"error"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | | Badge text. |
+| `variant` | `"neutral" \| "primary" \| "info" \| "success" \| "warning" \| "error"` | `"neutral"` | Colour. |
+
+## Source
+
+[`src/stories/badge`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/badge) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-badge--docs)

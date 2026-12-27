@@ -1,0 +1,66 @@
+---
+// Live preview + generated code for a Cunctum UI component.
+import { Code } from "@astrojs/starlight/components";
+
+interface Props {
+  /** Factory name exported by the library, e.g. "createButton" */
+  fn: string;
+  /** One props object per rendered variant */
+  variants: Record<string, unknown>[];
+  /** One variant per row (for components that fill their container) */
+  stack?: boolean;
+}
+const { fn, variants, stack = false } = Astro.props;
+
+const fmt = (v: Record<string, unknown>) => {
+  const inline = Object.entries(v).map(([k, x]) => `${k}: ${JSON.stringify(x)}`).join(", ");
+  const call = `${fn}({ ${inline} })`;
+  return call.length <= 76
+    ? `document.body.append(${call});`
+    : `document.body.append(${fn}({\n${Object.entries(v).map(([k, x]) => `  ${k}: ${JSON.stringify(x)},`).join("\n")}\n}));`;
+};
+// Short caption: skip free-text props so cells stay readable
+const caption = (v: Record<string, unknown>) =>
+  Object.entries(v).filter(([k, x]) => typeof x !== "object" && !["label", "title", "description", "placeholder"].includes(k)).map(([k, x]) => `${k}: ${x}`).join(" · ") ||
+  (v.label ?? v.title ?? "default");
+
+const code = `import { ${fn} } from "@cunctae/cunctum-ui";
+import "@cunctae/cunctum-ui/style.css";
+
+${variants.map(fmt).join("\n\n")}`;
+---
+
+<div class="demo not-content">
+  <div class="demo-tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-tab="preview">Preview</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="code">Code</button>
+  </div>
+  <div class={`demo-preview${stack ? " demo-preview--stack" : ""}`} data-fn={fn} data-variants={JSON.stringify(variants)}>
+    {variants.map((v) => (
+      <figure class="demo-cell">
+        <div class="demo-slot"></div>
+        <figcaption>{String(caption(v))}</figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="demo-code" hidden><Code code={code} lang="ts" /></div>
+</div>
+
+<script>
+  import * as lib from "../../../src/index";
+  document.querySelectorAll<HTMLElement>(".demo").forEach((demo) => {
+    const preview = demo.querySelector<HTMLElement>(".demo-preview")!;
+    const make = (lib as Record<string, any>)[preview.dataset.fn!];
+    const props = JSON.parse(preview.dataset.variants!);
+    preview.querySelectorAll(".demo-slot").forEach((slot, i) => slot.append(make({ onClick: () => {}, ...props[i] })));
+    const code = demo.querySelector<HTMLElement>(".demo-code")!;
+    demo.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((tab) =>
+      tab.addEventListener("click", () => {
+        const showCode = tab.dataset.tab === "code";
+        preview.hidden = showCode;
+        code.hidden = !showCode;
+        demo.querySelectorAll("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      }),
+    );
+  });
+</script>

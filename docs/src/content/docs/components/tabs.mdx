@@ -1,0 +1,21 @@
+---
+title: Tabs
+description: "Shows one section at a time behind a row of tabs. Arrow keys, Home and End move between tabs."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Shows one section at a time behind a row of tabs. Arrow keys, Home and End move between tabs.
+
+<Demo stack fn="createTabs" variants={[{"items":[{"label":"Account","content":"Make changes to your account."},{"label":"Password","content":"Change your password."},{"label":"Billing","content":"Manage your billing details."}]}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `{ label: string; content: string }[]` | | Tabs and their panels. |
+| `selected` | `number` | `0` | Index of the initially selected tab. |
+
+## Source
+
+[`src/stories/tabs`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/tabs) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/molecules-tabs--docs)

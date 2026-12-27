@@ -1,0 +1,20 @@
+---
+title: Breadcrumb
+description: "Shows where the current page sits in the site."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Shows where the current page sits in the site.
+
+<Demo stack fn="createBreadcrumb" variants={[{"items":[{"label":"Home","href":"#"},{"label":"Components","href":"#"},{"label":"Breadcrumb"}]}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `{ label: string; href?: string }[]` | | Trail, in order. The last item is the current page. |
+
+## Source
+
+[`src/stories/breadcrumb`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/breadcrumb) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/molecules-breadcrumb--docs)

@@ -1,0 +1,26 @@
+---
+title: Icon
+description: An inline SVG from the [icon set](/resources/icons/).
+---
+
+import Demo from "../../../components/Demo.astro";
+
+An inline SVG from the [icon set](/resources/icons/).
+
+<Demo fn="createIcon" variants={[{"name": "search", "width": "24", "height": "24"}, {"name": "arrow-left", "width": "24", "height": "24"}, {"name": "x", "width": "24", "height": "24"}]} />
+
+Also available as `<cunctum-icon name="search">`, see [Installation](/getting-started/installation/#custom-element).
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `IconName` | `"arrow-left"` | Key of `coordinatesPaths`. |
+| `coordinates` | `string` |  | Raw path data; overrides `name`. |
+| `width` | `string` | `"15"` | SVG width. |
+| `height` | `string` | `"15"` | SVG height. |
+
+## Source
+
+[`src/stories/icon`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/icon) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-icon--docs)
+

@@ -1,0 +1,24 @@
+---
+title: Select
+description: "A native dropdown with consistent styling."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A native dropdown with consistent styling.
+
+<Demo fn="createSelect" variants={[{"options":["Apple","Banana","Cherry"],"placeholder":"Pick a fruit"},{"options":["Small","Medium","Large"],"value":"Medium"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `options` | `string[]` | | Choices. |
+| `value` | `string` | | Initially selected option. |
+| `placeholder` | `string` | | Disabled first option, also the accessible label. |
+| `disabled` | `boolean` | `false` | Disable the control. |
+| `onChange` | `(value: string) => void` | | Called with the new value. |
+
+## Source
+
+[`src/stories/select`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/select) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-select--docs)

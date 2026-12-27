@@ -1,0 +1,24 @@
+---
+title: Button
+description: Triggers an action.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Triggers an action.
+
+<Demo fn="createButton" variants={[{"label": "Outlined", "style": "outlined", "size": "medium"}, {"label": "Filled", "style": "filled", "size": "medium"}, {"label": "Small", "style": "filled", "size": "small"}, {"label": "Large", "style": "outlined", "size": "large"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` |  | Button text. |
+| `style` | `"outlined" | "filled"` | `"outlined"` | Visual style. |
+| `size` | `"small" | "medium" | "large"` | `"small"` | Padding scale. |
+| `onClick` | `() => void` |  | Click handler. |
+
+## Source
+
+[`src/stories/button`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/button) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-button--docs)
+

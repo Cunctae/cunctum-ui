@@ -1,0 +1,23 @@
+---
+title: Label
+description: Typographic text styles.
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Typographic text styles.
+
+<Demo fn="createLabel" variants={[{"type": "h1"}, {"type": "h2"}, {"type": "p18"}, {"type": "p16"}, {"type": "p14"}, {"type": "p12"}]} />
+
+The element is created with the text “Label”; set `textContent` afterwards.
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"h1" | "h2" | "p18" | "p16" | "p14" | "p12"` | `<p>` | Text style; `h1`/`h2` render headings. |
+
+## Source
+
+[`src/stories/label`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/label) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-label--docs)
+

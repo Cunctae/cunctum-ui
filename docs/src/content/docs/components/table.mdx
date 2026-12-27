@@ -1,0 +1,21 @@
+---
+title: Table
+description: "Tabular data with a header row."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Tabular data with a header row.
+
+<Demo stack fn="createTable" variants={[{"columns":["Name","Role","Status"],"rows":[["Ada","Engineer","Active"],["Linus","Maintainer","Active"],["Grace","Reviewer","Away"]]}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `string[]` | | Header labels. |
+| `rows` | `string[][]` | | One array of cell text per row. |
+
+## Source
+
+[`src/stories/table`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/table) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/molecules-table--docs)

@@ -1,0 +1,22 @@
+---
+title: Skeleton
+description: "A placeholder shown while content loads."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A placeholder shown while content loads.
+
+<Demo fn="createSkeleton" variants={[{"shape":"text"},{"shape":"rect"},{"shape":"circle"}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shape` | `"text" \| "rect" \| "circle"` | `"text"` | Placeholder shape. |
+| `width` | `string` | by shape | Any CSS length. |
+| `height` | `string` | by shape | Any CSS length. |
+
+## Source
+
+[`src/stories/skeleton`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/skeleton) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-skeleton--docs)

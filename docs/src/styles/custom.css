@@ -1,0 +1,77 @@
+@import "@fontsource-variable/inter";
+/* The docs use the library's own design tokens (--Primary-600, --Black, ...) */
+@import "../../../src/style.css";
+
+:root {
+  --sl-font: "Inter Variable", system-ui, sans-serif;
+  --sl-color-accent-low: var(--Primary-50);
+  --sl-color-accent: var(--Primary-600);
+  --sl-color-accent-high: var(--Primary-300);
+  --cunctum-shadow: -4px 4px 0 var(--Black);
+}
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #3a1a08;
+  --sl-color-accent: #d9692b;
+  --sl-color-accent-high: #f5b48a;
+  --cunctum-shadow: -4px 4px 0 var(--White);
+}
+
+/* Buttons: same look as the library's createButton (outlined / filled, medium) */
+.sl-link-button {
+  border: 2px solid var(--Black) !important;
+  border-radius: 12px !important;
+  padding: 12px 24px !important;
+  font-size: var(--Body-16) !important;
+  font-weight: 400 !important;
+  transition: 0.2s;
+}
+.sl-link-button.primary { background: var(--Primary-600) !important; color: var(--White) !important; }
+.sl-link-button.secondary { background: var(--White) !important; color: var(--Black) !important; }
+.sl-link-button.minimal { border-color: transparent !important; }
+.sl-link-button:not(.minimal):hover { box-shadow: var(--cunctum-shadow); transform: translate(4px); }
+.sl-link-button.primary:active { background: var(--Primary-300) !important; }
+.sl-link-button.secondary:active { background: var(--Primary-50) !important; }
+
+/* Cards: same look as the library's createCard */
+.sl-link-card, .starlight-card, article.card {
+  border: 2px solid var(--Black) !important;
+  border-radius: 12px !important;
+  background: var(--sl-color-bg) !important;
+  box-shadow: none;
+  transition: 0.2s;
+}
+.sl-link-card:hover { box-shadow: var(--cunctum-shadow); transform: translate(4px); }
+
+/* Search field */
+site-search button[data-open-modal] { border: 2px solid var(--Black); border-radius: 12px; }
+
+.hero img { object-fit: contain; }
+
+/* equal-height, non-shifting cards */
+.card-grid { align-items: stretch; }
+.card-grid > li { margin: 0 !important; transform: none !important; }
+.sl-link-card, .card { height: 100%; }
+
+/* Component demo block */
+.demo { border: 1px solid var(--sl-color-gray-5); border-radius: 0.75rem; margin-block: 1.25rem; overflow: hidden; background: var(--sl-color-bg); }
+.demo-tabs { display: flex; gap: 0.25rem; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--sl-color-gray-5); background: var(--sl-color-gray-6); }
+.demo-tabs button { all: unset; box-sizing: border-box; padding: 0.25rem 0.75rem; border-radius: 0.4rem; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); cursor: pointer; }
+.demo-tabs button[aria-selected="true"] { background: var(--sl-color-bg); color: var(--sl-color-white); box-shadow: 0 0 0 1px var(--sl-color-gray-5); }
+.demo-preview { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); background-color: #fff; color: #000;
+  background-image: radial-gradient(#0000001a 1px, transparent 1px); background-size: 16px 16px; }
+.demo-preview[hidden], .demo-code[hidden] { display: none; }
+.demo-cell { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1.25rem; margin: 0; padding: 2rem 1rem 0.9rem; min-width: 0; }
+.demo-slot { align-self: stretch; display: flex; align-items: center; justify-content: center; flex: 1; max-width: 100%; }
+.demo-cell figcaption { font-size: 0.7rem; color: #666; text-align: center; font-family: var(--sl-font-mono); }
+.demo-preview--stack { grid-template-columns: 1fr; }
+.demo-preview--stack .demo-slot { width: 100%; max-width: 32rem; margin-inline: auto; justify-content: center; }
+.demo-preview--stack .demo-slot > * { width: 100%; }
+.demo-code .expressive-code { margin: 0; }
+.demo-code .expressive-code .frame { border: 0; border-radius: 0; }
+
+/* Wider content column on the landing page */
+body:has(.home) .sl-container { max-width: 72rem; }
+body:has(.home) .content-panel { padding-inline: clamp(1rem, 4vw, 2rem); }
+body:has(.home) .content-panel:has(#_top) { display: none; } /* the hero has its own h1 */
+.home a.sl-link-button { text-decoration: none; }
+.home a.sl-link-button.minimal { color: var(--sl-color-text) !important; }

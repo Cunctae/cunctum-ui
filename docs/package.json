@@ -1,0 +1,15 @@
+{
+  "name": "cunctum-ui-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "latest",
+    "@fontsource-variable/inter": "^6.0.1",
+    "astro": "latest"
+  }
+}

@@ -1,0 +1,222 @@
+---
+// Landing page. Everything interactive is rendered by Cunctum UI itself.
+// [slug, name, factory, props, scale?] grouped by purpose; cols chosen so rows fill evenly
+const groups = [
+  ["Inputs", "Collect and trigger", 3, [
+    ["button", "Button", "createButton", { label: "Click me", style: "filled", size: "medium" }],
+    ["button-group", "Button Group", "createButtonGroup", { items: ["Day", "Week", "Month"] }],
+    ["input", "Input", "createInput", { type: "text", placeholder: "Type here" }],
+    ["textarea", "Textarea", "createTextarea", { placeholder: "Write…", rows: 3 }],
+    ["select", "Select", "createSelect", { options: ["Apple", "Banana"], placeholder: "Pick one" }],
+    ["switch", "Switch", "createSwitch", { label: "Enabled", checked: true }],
+  ]],
+  ["Feedback", "Status, messages and hints", 3, [
+    ["alert", "Alert", "createAlert", { variant: "success", title: "Saved", description: "All good." }],
+    ["badge", "Badge", "createBadge", { label: "New", variant: "primary" }],
+    ["progress", "Progress", "createProgress", { value: 65, max: 100 }],
+    ["skeleton", "Skeleton", "createSkeleton", { shape: "rect" }],
+    ["tooltip", "Tooltip", "createTooltip", { label: "Hover me", content: "Hello" }],
+    ["dialog", "Dialog", "createDialog", { title: "Hello", description: "Native dialog.", triggerLabel: "Open dialog" }],
+  ]],
+  ["Navigation", "Move around", 4, [
+    ["breadcrumb", "Breadcrumb", "createBreadcrumb", { items: [{ label: "Home", href: "#" }, { label: "Docs", href: "#" }, { label: "Page" }] }],
+    ["tabs", "Tabs", "createTabs", { items: [{ label: "One", content: "First panel" }, { label: "Two", content: "Second" }] }],
+    ["pagination", "Pagination", "createPagination", { pages: 8, current: 3 }, 0.9],
+    ["accordion", "Accordion", "createAccordion", { items: [{ title: "Section one", content: "Hi" }, { title: "Section two", content: "Hi" }] }, 0.85],
+  ]],
+  ["Display", "Show content", 4, [
+    ["avatar", "Avatar", "createAvatar", { size: "large" }],
+    ["card", "Card", "createCard", { size: "small", title: "Card", description: "Hello" }, 0.8],
+    ["icon", "Icon", "createIcon", { name: "rocket", width: "40", height: "40" }],
+    ["label", "Label", "createLabel", { type: "h2" }],
+    ["kbd", "Kbd", "createKbd", { keys: ["⌘", "K"] }],
+    ["separator", "Separator", "createSeparator", { orientation: "horizontal" }],
+    ["table", "Table", "createTable", { columns: ["Name", "Role"], rows: [["Ada", "Dev"], ["Linus", "Ops"]] }, 0.9],
+    ["empty", "Empty", "createEmpty", { title: "No results", description: "Try another search." }, 0.85],
+  ]],
+] as const;
+
+const features = [
+  ["Vanilla TypeScript", "Every component is a function that returns a DOM element. No framework, no runtime dependencies, full types."],
+  ["Design tokens", "Colours and type sizes are CSS custom properties. Override them in one place and everything follows."],
+  ["Accessible", "Native elements, ARIA roles and keyboard support, checked with Storybook's a11y addon."],
+  ["319 icons", "A searchable 15×15 icon set, usable as a function or a <cunctum-icon> element."],
+  ["Visually tested", "Chromatic visual regression tests run on every push."],
+  ["Open source", "MIT licensed and developed in the open on GitHub."],
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<div class="home not-content">
+  <section class="hero">
+    <div class="hero__copy">
+      <span id="hero-badge"></span>
+      <h1>Cunctum UI</h1>
+      <p class="lead">
+        The web implementation of the Cunctae Design System. Small, typed, dependency-free components built with vanilla TypeScript and CSS.
+      </p>
+      <div class="hero__actions">
+        <a class="sl-link-button primary" href={`${base}/getting-started/installation/`}>Get started</a>
+        <a class="sl-link-button secondary" href={`${base}/components/button/`}>Browse components</a>
+        <a class="sl-link-button minimal" href="https://github.com/Cunctae/cunctum-ui">GitHub</a>
+      </div>
+      <div class="install">
+        <code>npm install @cunctae/cunctum-ui</code>
+        <span id="copy-slot"></span>
+      </div>
+    </div>
+    <div class="showcase" id="showcase" aria-label="Live component showcase"></div>
+  </section>
+
+  <section>
+    <h2>Why Cunctum</h2>
+    <p class="section-lead">
+      <em>Cunctum</em> is Latin for “together”. <a href="https://cunctae.com/">Cunctae</a> is a space where many things converge, and Cunctum UI is its design system for the web: one consistent set of building blocks for any project, with or without a framework.
+    </p>
+    <div class="features">
+      {features.map(([title, text]) => (
+        <div class="feature"><h3>{title}</h3><p>{text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>Components</h2>
+    <p class="section-lead">Everything below is rendered by the library itself. Pick one for live demos, code and props.</p>
+    {groups.map(([title, blurb, cols, items]) => (
+      <div class="group">
+        <div class="group__head"><h3>{title}</h3><span>{blurb}</span></div>
+        <div class="tiles" style={`--cols:${cols}`}>
+          {items.map(([slug, name, fn, props, scale]) => (
+            <a class="tile" href={`${base}/components/${slug}/`}>
+              <div class="tile__preview" data-fn={fn} data-props={JSON.stringify(props)} style={`--s:${scale ?? 1}`}></div>
+              <span class="tile__name">{name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="cta">
+    <h2>Ready to build?</h2>
+    <p class="section-lead">Install the package, import the stylesheet and start composing.</p>
+    <div class="hero__actions">
+      <a class="sl-link-button primary" href={`${base}/getting-started/installation/`}>Installation guide</a>
+      <a class="sl-link-button secondary" href="https://storybook.ui.cunctae.com">Open Storybook</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import * as ui from "../../../src/index";
+  import { coordinatesPaths } from "../../../src/stories/icon/icon.paths";
+  const $ = (id: string) => document.getElementById(id)!;
+  const noop = () => ({});
+
+  $("hero-badge").append(ui.createBadge({ label: "v1.0.0 · MIT", variant: "primary" }));
+
+  const copy = ui.createButton({ label: "Copy", style: "outlined", size: "small", onClick: noop });
+  copy.onclick = () => {
+    navigator.clipboard.writeText("npm install @cunctae/cunctum-ui");
+    copy.innerText = "Copied!";
+    setTimeout(() => (copy.innerText = "Copy"), 1200);
+  };
+  $("copy-slot").append(copy);
+
+  const row = (...els: Node[]) => {
+    const d = document.createElement("div");
+    d.className = "showcase__row";
+    d.append(...els);
+    return d;
+  };
+  const col = (...els: Node[]) => {
+    const d = document.createElement("div");
+    d.className = "showcase__col";
+    d.append(...els);
+    return d;
+  };
+  $("showcase").append(
+    col(
+      ui.createCard({ size: "small", title: "Cunctae", description: "Everything, together." }),
+      ui.createTabs({
+        items: [
+          { label: "Install", content: "npm install @cunctae/cunctum-ui" },
+          { label: "Import", content: 'import "@cunctae/cunctum-ui/style.css"' },
+          { label: "Use", content: "document.body.append(createButton({ … }))" },
+        ],
+      }),
+    ),
+    col(
+      ui.createAlert({ variant: "success", title: "Installed", description: "Ready to build." }),
+      row(
+        ui.createBadge({ label: "Neutral" }),
+        ui.createBadge({ label: "Info", variant: "info" }),
+        ui.createBadge({ label: "Warning", variant: "warning" }),
+        ui.createBadge({ label: "Error", variant: "error" }),
+      ),
+      row(ui.createSwitch({ label: "Dark mode", checked: true }), ui.createKbd({ keys: ["⌘", "K"] })),
+      row(
+        ui.createButton({ label: "Filled", style: "filled", size: "medium", onClick: noop }),
+        ui.createButton({ label: "Outlined", style: "outlined", size: "medium", onClick: noop }),
+      ),
+      row(...(["rocket", "heart", "star", "bell", "gear"] as const).filter((n) => n in coordinatesPaths).map((name) => ui.createIcon({ name: name as any, width: "24", height: "24" }))),
+    ),
+  );
+
+  document.querySelectorAll<HTMLElement>(".tile__preview").forEach((el) => {
+    const make = (ui as Record<string, any>)[el.dataset.fn!];
+    const node: HTMLElement = make({ onClick: noop, ...JSON.parse(el.dataset.props!) });
+    if (el.dataset.fn === "createLabel") node.textContent = "Aa";
+    el.append(node);
+  });
+</script>
+
+<style>
+  .home { --gap: clamp(2rem, 6vw, 5rem); color: var(--sl-color-text); }
+  section { margin-block: var(--gap); }
+  h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); line-height: 1.05; margin: 1rem 0; letter-spacing: -0.02em; }
+  h2 { font-size: var(--sl-text-3xl); margin-bottom: 0.5rem; }
+  .lead { font-size: var(--sl-text-lg); color: var(--sl-color-gray-2); max-width: 32rem; margin: 0 0 1.75rem; }
+  .section-lead { color: var(--sl-color-gray-2); max-width: 44rem; margin: 0 0 2rem; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: var(--gap); align-items: center; margin-top: 2rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+  .install { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; max-width: 32rem; padding: 0.5rem 0.5rem 0.5rem 1rem; border: 2px solid var(--Black); border-radius: 12px; background: var(--sl-color-gray-6); }
+  .install code { font-size: var(--sl-text-sm); }
+
+  .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.5rem; border: 2px solid var(--Black); border-radius: 12px; background-color: #fff; color: #000;
+    background-image: radial-gradient(#0000001a 1px, transparent 1px); background-size: 16px 16px; box-shadow: -8px 8px 0 var(--Primary-600); }
+  .showcase :global(.showcase__col) { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+  .showcase :global(.showcase__row) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .showcase :global(.wrapper) { resize: none; padding: 0; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .feature { padding: 1.25rem; border: 2px solid var(--Black); border-radius: 12px; background: var(--sl-color-bg); transition: 0.2s; }
+  .feature:hover { box-shadow: var(--cunctum-shadow); transform: translate(4px); }
+  .feature h3 { font-size: var(--sl-text-lg); margin: 0 0 0.4rem; }
+  .feature p { margin: 0; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+
+  .group + .group { margin-top: 2.5rem; }
+  .group__head { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--Black); }
+  .group__head h3 { margin: 0; font-size: var(--sl-text-xl); }
+  .group__head span { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .tiles { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.25rem; }
+  .tile__preview :global(> *) { max-width: 100%; transform: scale(var(--s, 1)); }
+  .tile__preview :global(.wrapper) { resize: none; padding: 0; width: 17rem; flex: none; }
+  .tile__preview :global(.accordion), .tile__preview :global(.table-wrapper), .tile__preview :global(.tabs), .tile__preview :global(.alert), .tile__preview :global(.empty) { width: 100%; }
+  .tile__preview :global(.separator) { width: 100%; }
+  .tile { display: flex; flex-direction: column; border: 2px solid var(--Black); border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit; transition: 0.2s; background: var(--sl-color-bg); }
+  .tile:hover { box-shadow: var(--cunctum-shadow); transform: translate(4px); }
+  .tile__preview { display: flex; align-items: center; justify-content: center; height: 12rem; padding: 1.25rem; overflow: hidden; pointer-events: none; background-color: #fff; color: #000;
+    background-image: radial-gradient(#0000001a 1px, transparent 1px); background-size: 16px 16px; }
+  .tile__name { padding: 0.6rem 1rem; border-top: 2px solid var(--Black); font-weight: 700; font-size: var(--sl-text-sm); }
+
+  .cta { text-align: center; padding: 3rem 1.5rem; border: 2px solid var(--Black); border-radius: 12px; background: var(--Primary-50); }
+  .cta .section-lead { margin-inline: auto; }
+  .cta .hero__actions { justify-content: center; }
+
+
+  @media (max-width: 62rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero { grid-template-columns: 1fr; } .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 36rem) { .tiles { grid-template-columns: 1fr; } .showcase, .features { grid-template-columns: 1fr; } }
+</style>

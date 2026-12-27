@@ -1,0 +1,23 @@
+---
+title: Switch
+description: "Turns a setting on or off."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Turns a setting on or off.
+
+<Demo fn="createSwitch" variants={[{"label":"Airplane mode"},{"label":"Enabled","checked":true},{"label":"Disabled","disabled":true}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | | Text next to the switch. |
+| `checked` | `boolean` | `false` | Initial state. |
+| `disabled` | `boolean` | `false` | Disable interaction. |
+| `onChange` | `(checked: boolean) => void` | | Called when toggled. |
+
+## Source
+
+[`src/stories/switch`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/switch) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/atoms-switch--docs)

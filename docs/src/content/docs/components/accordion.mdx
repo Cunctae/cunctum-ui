@@ -1,0 +1,21 @@
+---
+title: Accordion
+description: "Expandable sections built on native `<details>`."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+Expandable sections built on native `<details>`.
+
+<Demo stack fn="createAccordion" variants={[{"items":[{"title":"What is Cunctum UI?","content":"A vanilla TypeScript design system.","open":true},{"title":"Does it need a framework?","content":"No. Every component is a plain function."},{"title":"Can I theme it?","content":"Yes, override the CSS custom properties."}]}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `{ title: string; content: string; open?: boolean }[]` | | Sections to render. |
+| `multiple` | `boolean` | `false` | Allow several sections open at once. |
+
+## Source
+
+[`src/stories/accordion`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/accordion) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/molecules-accordion--docs)

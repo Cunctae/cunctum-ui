@@ -1,0 +1,37 @@
+---
+title: Introduction
+description: Cunctum UI is the web implementation of the Cunctae Design System.
+---
+
+
+Cunctum UI is the web implementation of the [Cunctae](https://cunctae.com/) Design System. *Cunctum* is Latin for "together": a library that brings small, consistent building blocks together.
+
+It is written in TypeScript, has no runtime dependencies, and follows atomic design. Every component is a plain function that returns a DOM element, styled with CSS custom properties.
+
+```ts
+import { createButton } from "@cunctae/cunctum-ui";
+
+document.body.append(createButton({ label: "Hello", style: "filled", size: "medium", onClick: () => {} }));
+```
+
+## Where to go next
+
+- [Installation](/getting-started/installation/): add the package and its stylesheet.
+- [Customization](/getting-started/customization/): override the design tokens.
+- [Components](/components/button/): live demos, code and props.
+- [Icons](/resources/icons/): 300+ searchable icons.
+- [Storybook](https://storybook.ui.cunctae.com/): interactive playground with controls and accessibility checks.
+
+## Sources
+
+| What | Where |
+| --- | --- |
+| Repository | [https://github.com/Cunctae/cunctum-ui](https://github.com/Cunctae/cunctum-ui) |
+| Components | [`src/stories/*`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories) |
+| Design tokens | [`src/style.css`](https://github.com/Cunctae/cunctum-ui/blob/main/src/style.css) |
+| Issues | [https://github.com/Cunctae/cunctum-ui/issues](https://github.com/Cunctae/cunctum-ui/issues) |
+
+## Contributing
+
+Bug reports and pull requests are welcome. Please read the [Code of Conduct](https://github.com/Cunctae/cunctum-ui/blob/main/CODE_OF_CONDUCT.md) first.
+

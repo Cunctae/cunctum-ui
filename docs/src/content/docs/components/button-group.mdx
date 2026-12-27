@@ -1,0 +1,22 @@
+---
+title: Button Group
+description: "A segmented control: one selected item out of several."
+---
+
+import Demo from "../../../components/Demo.astro";
+
+A segmented control: one selected item out of several.
+
+<Demo fn="createButtonGroup" variants={[{"items":["Day","Week","Month"]},{"items":["Left","Center","Right"],"selected":1}]} />
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `string[]` | | Button labels. |
+| `selected` | `number` | `0` | Initially selected index. |
+| `onChange` | `(index: number) => void` | | Called when the selection changes. |
+
+## Source
+
+[`src/stories/button-group`](https://github.com/Cunctae/cunctum-ui/tree/main/src/stories/button-group) · [Storybook](https://storybook.ui.cunctae.com/?path=/docs/molecules-button-group--docs)

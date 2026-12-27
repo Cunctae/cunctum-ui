@@ -1,0 +1,37 @@
+---
+title: Customization
+description: Override design tokens with CSS custom properties.
+---
+
+
+Every colour and type size is a CSS custom property on `:root`. Override them after importing the stylesheet.
+
+```css title="theme.css"
+:root {
+  --Primary-600: #0b5fff;   /* filled button, accents */
+  --Primary-300: #3d86ff;   /* pressed state */
+  --Primary-50:  #e6efff;   /* soft backgrounds */
+  --Body-16: 1rem;
+}
+```
+
+See the full list on [Colors](/resources/colors/) and [Typography](/resources/typography/).
+
+## Fonts
+
+Components use `Inter` and fall back to `system-ui`. Set your own family on `body`:
+
+```css
+body { font-family: "Inter", system-ui, sans-serif; }
+```
+
+## Adding an icon
+
+Icons are 15×15 SVG paths in [`icon.paths.ts`](https://github.com/Cunctae/cunctum-ui/blob/main/src/stories/icon/icon.paths.ts). Draw one with the [SVG Path Editor](https://yqnn.github.io/svg-path-editor/), add a key, and it shows up in Storybook and on the [Icons](/resources/icons/) page.
+
+Or pass raw path data without touching the library:
+
+```ts
+createIcon({ coordinates: "M2 2H13V13H2Z" });
+```
+
