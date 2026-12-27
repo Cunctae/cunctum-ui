@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/html";
+import { Meta, StoryObj } from "@storybook/html-vite";
 import { ProgressProps, createProgress } from "./progress";
 
 const meta: Meta<ProgressProps> = {

@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/html";
+import { Meta, StoryObj } from "@storybook/html-vite";
 import { LabelProps, createLabel } from "./label";
 
 const meta: Meta<LabelProps> = {

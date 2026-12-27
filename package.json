@@ -26,7 +26,8 @@
     "url": "https://github.com/Cunctae/cunctum-ui"
   },
   "publishConfig": {
-    "@cunctae:registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "license": "MIT",
   "keywords": [
@@ -36,38 +37,27 @@
     "typescript"
   ],
   "scripts": {
-    "dev": "vite",
+    "dev": "npm --prefix docs run dev",
     "build": "vite build && tsc -p tsconfig.build.json",
-    "build-landing": "vite build --config vite.landing.config.ts",
     "prepublishOnly": "npm run build",
-    "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "storybook-docs": "storybook dev --docs",
-    "test-storybook": "test-storybook",
     "build-storybook": "storybook build",
-    "deploy-storybook": "npm run build-storybook",
-    "chromatic": "npx chromatic"
+    "chromatic": "npx chromatic",
+    "build-docs": "npm --prefix docs run build",
+    "deploy:docs": "npm run build-docs && wrangler deploy -c docs/wrangler.jsonc",
+    "deploy:storybook": "npm run build-storybook && wrangler deploy -c wrangler.storybook.jsonc",
+    "deploy": "npm run deploy:docs && npm run deploy:storybook"
   },
   "devDependencies": {
-    "@chromatic-com/storybook": "^3.2.6",
-    "@storybook/addon-a11y": "^8.6.12",
-    "@storybook/addon-actions": "^8.6.12",
-    "@storybook/addon-docs": "^8.6.12",
-    "@storybook/addon-essentials": "^8.6.12",
-    "@storybook/addon-interactions": "^8.6.12",
-    "@storybook/blocks": "^8.6.12",
-    "@storybook/html": "^8.6.12",
-    "@storybook/html-vite": "^8.6.12",
-    "@storybook/manager-api": "^8.6.12",
-    "@storybook/test": "^8.6.12",
-    "@storybook/theming": "^8.6.12",
-    "chromatic": "^11.25.0",
-    "storybook": "^8.6.12",
+    "@chromatic-com/storybook": "latest",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@storybook/addon-a11y": "latest",
+    "@storybook/addon-docs": "latest",
+    "@storybook/html-vite": "latest",
+    "chromatic": "latest",
+    "storybook": "latest",
     "typescript": "~5.6.2",
-    "vite": "^6.2.0"
-  },
-  "dependencies": {
-    "@cunctae/cunctum-ui": "^1.0.0",
-    "@storybook/test-runner": "^0.22.0"
+    "vite": "latest",
+    "wrangler": "^4.177.0"
   }
 }

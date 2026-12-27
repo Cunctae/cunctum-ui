@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/html";
+import { Meta, StoryObj } from "@storybook/html-vite";
 import { InputProps, createInput } from "./input";
 import { InputType } from "./input.types";
 

@@ -1,5 +1,5 @@
 import { ButtonProps, createButton } from "./button";
-import type { Meta, StoryObj, StoryFn } from "@storybook/html";
+import type { Meta, StoryObj, StoryFn } from "@storybook/html-vite";
 
 
 const meta: Meta<ButtonProps> = {

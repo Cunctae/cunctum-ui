@@ -1,10 +1,10 @@
-import { create } from "@storybook/theming";
+import { create } from "storybook/theming";
 
 export default create({
   base: "light",
   brandTitle: "Cunctum UI Storybook",
-  brandUrl: "https://cunctae.github.io/cunctum-ui/",
-  brandImage: "https://raw.githubusercontent.com/Cunctae/cunctum-ui/refs/heads/main/public/cuntae.png",
+  brandUrl: "https://ui.cunctae.com/",
+  brandImage: "https://raw.githubusercontent.com/Cunctae/cunctum-ui/refs/heads/main/public/cunctum-mark.svg",
 
   brandTarget: "_self",
 
