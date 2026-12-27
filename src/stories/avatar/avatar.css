@@ -67,3 +67,6 @@
     width: 48px;
 }
 
+
+.avatar__icon--icon { flex: none; }
+.avatar__icon--icon path { fill: var(--White); }

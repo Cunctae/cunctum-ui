@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/html";
+import { Meta, StoryObj } from "@storybook/html-vite";
 import { AvatarProps, createAvatar } from "./avatar";
 
 const meta: Meta<AvatarProps> = {
@@ -14,7 +14,7 @@ const meta: Meta<AvatarProps> = {
     iconType: {
       control: "inline-radio",
       description: "The type of the current icon",
-      options: ["emoji", "image"],
+      options: ["icon", "emoji"],
     },
     size: {
       control: "inline-radio",

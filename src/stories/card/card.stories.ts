@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/html";
+import { Meta, StoryObj } from "@storybook/html-vite";
 import { CardProps, createCard } from "./card";
 
 const meta: Meta<CardProps> = {
@@ -51,7 +51,7 @@ Default.args = {
     title: 'Title',
     description: "Description",
     avatarProps: {
-      iconType: 'image',
+      iconType: "icon",
       size: 'medium'
     },
     
